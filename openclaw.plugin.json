@@ -1,0 +1,14 @@
+{
+  "id": "native-hello",
+  "name": "Native Hello",
+  "description": "Demo plugin that loads a compiled .node addon and logs on startup",
+  "version": "1.0.0",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
