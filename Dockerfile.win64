@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
+
+# Install Node.js and build tools
+RUN powershell -Command \
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; \
+    iex(new-object net.webclient).downloadstring('https://get.scoop.sh'); \
+    scoop install nodejs python@3.11 git
+
+# Copy project
+COPY . /app
+WORKDIR /app/native
+
+# Build
+CMD powershell -Command `
+    npm install; `
+    npx node-gyp configure --target-platform=win32 --target-arch=x64; `
+    npx node-gyp build --target-platform=win32 --target-arch=x64; `
+    mkdir -p ..\prebuilds\win32-x64; `
+    copy build\Release\hello.node ..\prebuilds\win32-x64\hello.node
